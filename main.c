@@ -35,8 +35,10 @@ void adc_init(void) {
     AD1CON1 = 0x00E0;        // auto-convert after sampling
     AD1CON2 = 0x0000;        // single channel
     AD1CON3 = 0x1F02;        // TAD
-    AD1CHS  = 0;             // use AN0 (pin 2)
-    AD1PCFG = 0xFFFE;        // all digital except AN0
+    // AD1CHS  = 0;             // = 0 sets AN2(?). We want to set AN11
+    AD1CHS = 0b0000000000001011; // set ADC input AN11
+    AD1PCFG = 0xFFFF;   // all digital
+    AD1PCFG.PCFG11 = 0; // set AN11 analog
     AD1CON1bits.ADON = 1;
 }
 
